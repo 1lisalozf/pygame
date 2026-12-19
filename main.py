@@ -82,6 +82,9 @@ class Game:
                 # TODO(F5): 게임 오버 상태에서 R 키를 누르면 self.reset() 으로 새 판을 시작할 것.
                 elif event.key == pygame.K_r and self.game_over:
                     self.reset()
+                elif event.key == pygame.K_t and self.game_over:
+                    self.on_title = True
+                    self.game_over = False
 
     def handle_title_event(self, event):
         """시작 화면의 입력: SPACE 면 새 판 시작, ESC 면 종료. (적 생성·발사 없음)"""
@@ -221,6 +224,12 @@ class Game:
             self.font,
             WHITE,
             center=(cx, cy + 100)
+        )
+        self.draw_text(
+            "Press T to return to title",
+            self.font,
+            WHITE,
+            center=(cx, cy + 140)
         )
 
 
