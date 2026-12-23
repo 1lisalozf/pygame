@@ -33,7 +33,8 @@ def save_high_score(score):
 class Game:
     def __init__(self):
         pygame.init()
-        self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
+        # Windows에서도 전체화면 전환을 지원하고 게임 내부 좌표는 유지한다.
+        self.screen = pygame.display.set_mode((WIDTH, HEIGHT), pygame.SCALED)
         pygame.display.set_caption(TITLE)
         self.clock = pygame.time.Clock()
         self.font = pygame.font.Font(None, 32)
@@ -66,6 +67,11 @@ class Game:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
+            elif event.type == pygame.KEYDOWN and event.key == pygame.K_F11:
+                try:
+                    pygame.display.toggle_fullscreen()
+                except pygame.error as error:
+                    print(f"Could not switch fullscreen: {error}", file=sys.stderr)
             elif self.on_title:
                 self.handle_title_event(event)  # 시작 화면 입력은 여기서만 처리
             elif event.type == SPAWN_ENEMY and not self.game_over:
@@ -186,9 +192,12 @@ class Game:
         self.screen.blit(self.dark_shade, (0, 0))
         self.draw_text(TITLE, self.big_font, YELLOW, center=(cx, 150))
         self.screen.blit(self.player.image, self.player.image.get_rect(center=(cx, 270)))
-        controls = ("LEFT / RIGHT : Move", "SPACE : Shoot", "R : Restart", "ESC : Quit")
+        controls = (
+            "LEFT / RIGHT : Move", "SPACE : Shoot", "R : Restart",
+            "ESC : Quit", "F11 : Fullscreen / Window",
+        )
         for i, line in enumerate(controls):
-            self.draw_text(line, self.font, WHITE, center=(cx, 370 + i * 34))
+            self.draw_text(line, self.font, WHITE, center=(cx, 350 + i * 32))
         if pygame.time.get_ticks() // 500 % 2 == 0:  # 0.5초마다 깜빡임
             self.draw_text("Press SPACE to start", self.font, YELLOW, center=(cx, 540))
 
