@@ -83,8 +83,8 @@ class Game:
                 elif event.key == pygame.K_r and self.game_over:
                     self.reset()
                 elif event.key == pygame.K_t and self.game_over:
+                    self.reset()
                     self.on_title = True
-                    self.game_over = False
 
     def handle_title_event(self, event):
         """시작 화면의 입력: SPACE 면 새 판 시작, ESC 면 종료. (적 생성·발사 없음)"""
